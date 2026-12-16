@@ -1,16 +1,10 @@
 import ProductsContainer from '@/components/products/ProductsContainer';
+import { fetchAllProducts } from '@/utils/actions';
 
-async function ProductsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ layout?: string; search?: string }>;
-}) {
-  const params = await searchParams;
+async function ProductsPage() {
+  const products = await fetchAllProducts();
 
-  const layout = params.layout || 'grid';
-  const search = params.search || '';
-
-  return <ProductsContainer layout={layout} search={search} />;
+  return <ProductsContainer products={products} />;
 }
 
 export default ProductsPage;
