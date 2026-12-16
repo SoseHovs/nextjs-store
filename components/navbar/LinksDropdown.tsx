@@ -25,17 +25,7 @@ function LinksDropdown() {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="w-48" align="start" sideOffset={10}>
-        {links.map((link) => (
-          <DropdownMenuItem key={link.href}>
-            <Link href={link.href} className="capitalize w-full">
-              {link.label}
-            </Link>
-          </DropdownMenuItem>
-        ))}
-
-        <DropdownMenuSeparator />
-
-        <Suspense>
+        <Suspense fallback={null}>
           <Show when="signed-out">
             <DropdownMenuItem>
               <SignInButton>
@@ -53,6 +43,16 @@ function LinksDropdown() {
           </Show>
 
           <Show when="signed-in">
+            {links.map((link) => (
+              <DropdownMenuItem key={link.href}>
+                <Link href={link.href} className="capitalize w-full">
+                  {link.label}
+                </Link>
+              </DropdownMenuItem>
+            ))}
+
+            <DropdownMenuSeparator />
+
             <DropdownMenuItem>
               <SignOutLink />
             </DropdownMenuItem>
