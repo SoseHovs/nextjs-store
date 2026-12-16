@@ -1,5 +1,6 @@
-import React from 'react';
+import { auth } from '@clerk/nextjs/server';
 
-export default function OrdersPage() {
+export default async function OrdersPage() {
+  await auth.protect();
   return <div>Orders</div>;
 }
