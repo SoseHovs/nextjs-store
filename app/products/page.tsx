@@ -1,5 +1,16 @@
-import React from 'react';
+import ProductsContainer from '@/components/products/ProductsContainer';
 
-export default function ProductsPage() {
-  return <div>Products</div>;
+async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ layout?: string; search?: string }>;
+}) {
+  const params = await searchParams;
+
+  const layout = params.layout || 'grid';
+  const search = params.search || '';
+
+  return <ProductsContainer layout={layout} search={search} />;
 }
+
+export default ProductsPage;
