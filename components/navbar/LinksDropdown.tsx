@@ -13,12 +13,15 @@ import UserIcon from './UserIcon';
 import SignOutLink from './SignOutLink';
 import { SignInButton, SignUpButton, Show } from '@clerk/nextjs';
 import { Suspense } from 'react';
+import { auth } from '@clerk/nextjs/server';
 
-function LinksDropdown() {
+async function LinksDropdown() {
+  const { userId } = await auth.protect();
+  const isAdmin = userId === process.env.ADMIN_USER_ID;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="flex gap-4 max-w-[100px]">
+        <Button variant="outline" className="flex gap-4 max-w-25">
           <LuAlignLeft className="w-6 h-6" />
           <UserIcon />
         </Button>
@@ -43,13 +46,18 @@ function LinksDropdown() {
           </Show>
 
           <Show when="signed-in">
-            {links.map((link) => (
-              <DropdownMenuItem key={link.href}>
-                <Link href={link.href} className="capitalize w-full">
-                  {link.label}
-                </Link>
-              </DropdownMenuItem>
-            ))}
+            <>
+              {links.map((link) => {
+                if (link.label === 'dashboard' && !isAdmin) return null;
+                return (
+                  <DropdownMenuItem key={link.href}>
+                    <Link href={link.href} className="capitalize w-full">
+                      {link.label}
+                    </Link>
+                  </DropdownMenuItem>
+                );
+              })}
+            </>
 
             <DropdownMenuSeparator />
 
