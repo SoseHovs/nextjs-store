@@ -16,8 +16,9 @@ import { Suspense } from 'react';
 import { auth } from '@clerk/nextjs/server';
 
 async function LinksDropdown() {
-  const { userId } = await auth.protect();
+  const { userId } = await auth();
   const isAdmin = userId === process.env.ADMIN_USER_ID;
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -49,6 +50,7 @@ async function LinksDropdown() {
             <>
               {links.map((link) => {
                 if (link.label === 'dashboard' && !isAdmin) return null;
+
                 return (
                   <DropdownMenuItem key={link.href}>
                     <Link href={link.href} className="capitalize w-full">
@@ -57,13 +59,13 @@ async function LinksDropdown() {
                   </DropdownMenuItem>
                 );
               })}
+
+              <DropdownMenuSeparator />
+
+              <DropdownMenuItem>
+                <SignOutLink />
+              </DropdownMenuItem>
             </>
-
-            <DropdownMenuSeparator />
-
-            <DropdownMenuItem>
-              <SignOutLink />
-            </DropdownMenuItem>
           </Show>
         </Suspense>
       </DropdownMenuContent>
