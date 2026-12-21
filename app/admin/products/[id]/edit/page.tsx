@@ -23,7 +23,6 @@ async function EditProductPage({
     <section>
       <h1 className="text-2xl font-semibold mb-8 capitalize">update product</h1>
       <div className="border p-8 rounded-md">
-        return (
         <div className="border p-8 rounded-md">
           {/* Image Input Container */}
           <ImageInputContainer
@@ -36,7 +35,7 @@ async function EditProductPage({
             <input type="hidden" name="url" value={product.image} />
           </ImageInputContainer>
         </div>
-        );
+
         <FormContainer action={updateProductAction}>
           <div className="grid gap-4 md:grid-cols-2 my-4">
             <input type="hidden" name="id" value={id} />

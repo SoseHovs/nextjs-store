@@ -51,16 +51,12 @@ export const imageSchema = z.object({
 });
 
 function validateImageFile() {
-  const maxUploadSize = MAX_IMAGE_SIZE;
-  const acceptedFileTypes = ['image/'];
   return z
     .instanceof(File)
     .refine((file) => {
-      return !file || file.size <= maxUploadSize;
+      return !file || file.size <= MAX_IMAGE_SIZE;
     }, `File size must be less than 1 MB`)
     .refine((file) => {
-      return (
-        !file || acceptedFileTypes.some((type) => file.type.startsWith(type))
-      );
+      return !file || ['image/'].some((type) => file.type.startsWith(type));
     }, 'File must be an image');
 }

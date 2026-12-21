@@ -1,14 +1,20 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import ProductsGrid from './ProductsGrid';
-import ProductsList from './ProductsList';
 import { LuLayoutGrid, LuList } from 'react-icons/lu';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import type { Product } from '@/lib/generated/prisma/client';
+import type { ReactNode } from 'react';
 
-function ProductsContainer({ products }: { products: Product[] }) {
+function ProductsContainer({
+  grid,
+  list,
+  totalProducts,
+}: {
+  grid: ReactNode;
+  list: ReactNode;
+  totalProducts: number;
+}) {
   const searchParams = useSearchParams();
   const layout = searchParams.get('layout') || 'grid';
 
@@ -18,8 +24,6 @@ function ProductsContainer({ products }: { products: Product[] }) {
 
     window.history.replaceState(null, '', `?${params.toString()}`);
   }
-
-  const totalProducts = products.length;
 
   return (
     <>
@@ -51,17 +55,15 @@ function ProductsContainer({ products }: { products: Product[] }) {
         <Separator className="mt-4" />
       </section>
 
-      <div>
-        {totalProducts === 0 ? (
-          <h5 className="text-2xl mt-16">
-            Sorry, no products matched your search...
-          </h5>
-        ) : layout === 'grid' ? (
-          <ProductsGrid products={products} />
-        ) : (
-          <ProductsList products={products} />
-        )}
-      </div>
+      {totalProducts === 0 ? (
+        <h5 className="text-2xl mt-16">
+          Sorry, no products matched your search...
+        </h5>
+      ) : layout === 'grid' ? (
+        grid
+      ) : (
+        list
+      )}
     </>
   );
 }
