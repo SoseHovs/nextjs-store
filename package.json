@@ -16,6 +16,7 @@
     "@stripe/react-stripe-js": "^8.0.1",
     "@stripe/stripe-js": "^10.5.1",
     "@supabase/supabase-js": "^2.120.1",
+    "axios": "^1.23.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cn": "^0.5.2",
@@ -55,7 +56,8 @@
     "typescript": "^5"
   },
   "overrides": {
-    "effect": "3.22.1"
+    "effect": "3.22.1",
+    "mysql2": "3.27.0"
   },
   "allowScripts": {
     "prisma@7.10.1": true,
