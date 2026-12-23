@@ -7,6 +7,7 @@ import { uploadImage, deleteImage } from './supabase';
 import { revalidatePath } from 'next/cache';
 import { reviewSchema } from './schemas';
 import { Cart } from '../lib/generated/prisma/client';
+import { refresh } from 'next/cache';
 
 // PRODUCT ACTIONS-------------------------------------------------------------------------------
 
@@ -493,6 +494,7 @@ export const addToCartAction = async (prevState: any, formData: FormData) => {
   } catch (error) {
     return renderError(error);
   }
+  refresh();
   redirect('/cart');
 };
 
